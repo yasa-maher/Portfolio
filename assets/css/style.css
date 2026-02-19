@@ -1,0 +1,467 @@
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;600;700&display=swap');
+
+:root{
+    --color-body: #b6cbce;
+    --color-heading: #eef3db;
+    --color-base: #033f47;
+    --color-base2: #022a30;
+    --color-brand: #e0f780;
+    --color-brand2: #deff58;
+    --sidebar-width: 240px;
+    --font-base: "Bai Jamjuree";
+}
+
+body{
+    background-color: var(--color-base2);
+    color: var(--color-body);
+    font-family: var(--font-base), sans-serif;
+}
+
+h1,h2,h3,h4,h5{
+    color: var(--color-heading);
+    font-weight: 700;
+}
+
+.text-brand{
+    color: var(--color-brand);
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    background: var(--color-base);
+}
+
+.navbar img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border:5px solid var(--color-brand);
+}
+
+.navbar .nav-link{
+    color:#fff;
+    font-weight:600;
+}
+
+.navbar .nav-link:hover{
+    color:var(--color-brand);
+}
+
+/* ===== LAYOUT ===== */
+.full-height{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.content-wrapper{
+    padding-left:0;
+}
+
+@media(min-width:992px){
+    .navbar{
+        min-height:100vh;
+        width:var(--sidebar-width);
+        position:fixed;
+    }
+
+    .content-wrapper{
+        padding-left:var(--sidebar-width);
+    }
+}
+
+/* ===== BUTTONS ===== */
+.btn-brand{
+    background:var(--color-brand);
+    color:#000;
+    padding:10px 22px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+    display:inline-block;
+    margin-top:10px;
+}
+
+.btn-brand:hover{
+    background:var(--color-brand2);
+}
+
+.call-btn{
+    border:1px solid var(--color-brand);
+    padding:10px 22px;
+    border-radius:6px;
+    margin-left:10px;
+    text-decoration:none;
+    color:var(--color-body);
+}
+
+/* ===== SERVICES ===== */
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card-service{
+    background:var(--color-base);
+    padding:25px;
+    border-radius:12px;
+    flex:1;
+    min-width:260px;
+    transition:.3s;
+}
+
+.card-service:hover{
+    transform:translateY(-5px);
+}
+
+/* ===== PROJECTS ===== */
+.project-card{
+    background:var(--color-base);
+    padding:25px;
+    border-radius:12px;
+    height:100%;
+}
+
+/* ===== ABOUT ===== */
+.skills-box{
+    background:var(--color-base);
+    padding:25px;
+    border-radius:12px;
+}
+
+.skills-box ul{
+    list-style:none;
+    padding:0;
+}
+
+.skills-box li{
+    margin-bottom:8px;
+}
+
+/* ===== REVIEW ===== */
+.review-card{
+    background:var(--color-base);
+    padding:25px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.review-card:hover{
+    transform:translateY(-5px);
+    background:var(--color-base2);
+}
+
+
+/* ================= MOBILE IMPROVEMENTS ================= */
+
+@media (max-width: 991px){
+
+    .full-height{
+        padding: 120px 15px 60px;
+        text-align: center;
+    }
+
+    h1{
+        font-size: 26px;
+    }
+
+    .lead{
+        font-size: 16px;
+    }
+
+    .btn-brand,
+    .call-btn{
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .cards{
+        flex-direction: column;
+    }
+
+    .card-service{
+        width: 100%;
+    }
+
+    .project-card{
+        text-align: center;
+    }
+
+    .skills-box{
+        margin-top: 20px;
+    }
+
+    .navbar{
+        width: 100% !important;
+        min-height: auto !important;
+    }
+
+    .content-wrapper{
+        padding-left: 0 !important;
+    }
+}
+
+/* ================= Floating WhatsApp ================= */
+
+.whatsapp-float{
+    position: fixed;
+    bottom: 50px;
+    right: 40px;
+    background: #25D366;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    font-weight: 600;
+    z-index: 999;
+    transition: 0.3s ease;
+}
+
+.whatsapp-float svg{
+    width: 20px;
+    height: 20px;
+}
+
+.whatsapp-float:hover{
+    transform: translateY(-5px);
+    background: #1ebe5d;
+}
+
+/* موبايل */
+@media (max-width: 576px){
+    .whatsapp-float{
+        padding: 10px 14px;
+        font-size: 14px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .whatsapp-float span{
+        display: none; /* يخفي النص في الموبايل ويظهر الايقونة فقط */
+    }
+}
+
+
+/* ===== SOCIAL ICONS ===== */
+
+.social-icons{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.social-icon{
+    width:45px;
+    height:45px;
+    background:var(--color-base);
+    border:2px solid var(--color-brand);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--color-brand);
+    transition:.3s ease;
+}
+
+.social-icon svg{
+    width:20px;
+    height:20px;
+}
+
+.social-icon:hover{
+    background:var(--color-brand);
+    color:#000;
+    transform:translateY(-5px);
+}
+
+/* موبايل */
+@media(max-width:576px){
+    .social-icons{
+        justify-content:center;
+    }
+}
+
+/* ================= Animated Border ================= */
+
+/* ================= New Border Animation Logic ================= */
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.animated-border-box {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-base) !important; /* خلفية الزر */
+    z-index: 999;
+    border: none !important;
+    overflow: hidden;
+}
+
+/* العنصر الذي يدور خلف الزر */
+.animated-border-box::before {
+    content: '';
+    position: absolute;
+    height: 200%;
+    width: 200%;
+    background-image: conic-gradient(from var(--angle), transparent 70%, var(--color-brand), var(--color-brand2));
+    animation: rotateBorder 3s linear infinite;
+}
+
+/* طبقة داخلية لتغطية المركز وإظهار الحدود فقط */
+.animated-border-box::after {
+    content: '';
+    position: absolute;
+    inset: 3px; /* سمك البوردر */
+    background: inherit;
+    border-radius: inherit;
+    z-index: -1;
+}
+
+/* تصحيح الـ z-index للمحتوى */
+.animated-border-box span, 
+.animated-border-box svg {
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes rotateBorder {
+    from { --angle: 0deg; }
+    to { --angle: 360deg; }
+}
+
+/* تعديلات خاصة بوضعية الأزرار */
+.whatsapp-float {
+    background: #25D366 !important; /* لون واتساب */
+}
+
+
+/* لإيقاف الأنيميشن عند التوقف (اختياري) */
+.animated-border-box:hover::before {
+    animation-play-state: paused;
+}
+
+
+
+/* ================= WhatsApp Update ================= */
+
+.whatsapp-float{
+    border:2px solid transparent;
+}
+
+/* ================= CV Floating Button ================= */
+
+.cv-float{
+    position:fixed;
+    bottom:110px;
+    right:40px;
+    width: 154px;
+    background:var(--color-base);
+    color:var(--color-brand);
+    padding:12px 22px;
+    border-radius:50px;
+    font-weight:600;
+    text-decoration:none;
+    z-index:998;
+    transition:.3s;
+    border:2px solid transparent;
+}
+
+.cv-float:hover{
+    transform:translateY(-5px);
+    background:var(--color-base2);
+}
+
+/* ================= Social Update ================= */
+
+.social-icon{
+    border:2px solid transparent;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:576px){
+
+    .cv-float{
+        bottom:70px;
+        right:15px;
+        padding:10px 18px;
+        font-size:14px;
+        width: fit-content;
+    }
+
+    .cv-float span {
+        display: none;
+    }
+    .whatsapp-float{
+        right:15px;
+    }
+}
+
+
+
+
+
+/* new */
+/* 1. إصلاح هوفر البروجكتس (Project Cards Hover) */
+.project-card:hover {
+    transform: translateY(-10px);
+    background: var(--color-base2);
+    /* border: 1px solid var(--color-brand); */
+}
+
+/* 2. إضافة الأنيميشن للسوشيال ميديا (Social Icons Animation) */
+/* سنستخدم نفس فكرة الأزرار العائمة لكن بوضعية تناسب الدوائر الصغيرة */
+
+.social-icon.animated-border {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    border: none !important; /* نلغي البوردر الثابت */
+}
+
+.social-icon.animated-border::before {
+    content: '';
+    position: absolute;
+    height: 200%;
+    width: 200%;
+    background-image: conic-gradient(from var(--angle), transparent 70%, var(--color-brand), var(--color-brand2));
+    animation: rotateBorder 3s linear infinite;
+    z-index: -2;
+}
+
+.social-icon.animated-border::after {
+    content: '';
+    position: absolute;
+    inset: 2px; /* سمك البوردر */
+    background: var(--color-base); /* نفس لون الخلفية */
+    border-radius: 50%;
+    z-index: -1;
+    transition: 0.3s;
+}
+
+/* تحسين شكل السوشيال ميديا عند الهوفر */
+.social-icon.animated-border:hover::after {
+    background: var(--color-brand);
+}
+.social-icon.animated-border:hover svg {
+    color: #000;
+}
+
+/* 3. إصلاح مشكلة الـ Z-index للأزرار العائمة */
+/* تأكد أن الأزرار العائمة لا تغطي على القائمة أو المحتوى بشكل خاطئ */
+.whatsapp-float, .cv-float {
+    z-index: 999 !important;
+}
